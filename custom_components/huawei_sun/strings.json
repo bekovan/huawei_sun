@@ -134,5 +134,53 @@
     "switch": {
       "battery_charge_from_grid": {"name": "Charge from grid"}
     }
+  },
+  "services": {
+    "charge_battery_to_soc": {
+      "name": "Charge battery to SOC",
+      "description": "Force the battery to charge until it reaches the target state of charge. Optionally sets the forced charge power.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "Huawei SUN2000 inverter device."
+        },
+        "target_soc": {
+          "name": "Target SOC",
+          "description": "Target battery state of charge."
+        },
+        "power": {
+          "name": "Charging power",
+          "description": "Forced charge power in watts. Leave empty to keep the current forced charge power."
+        }
+      }
+    },
+    "charge_battery_for_time": {
+      "name": "Charge battery for time",
+      "description": "Force the battery to charge for a specified duration. Optionally sets the forced charge power.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "Huawei SUN2000 inverter device."
+        },
+        "duration": {
+          "name": "Duration",
+          "description": "Forced charge duration in minutes."
+        },
+        "power": {
+          "name": "Charging power",
+          "description": "Forced charge power in watts. Leave empty to keep the current forced charge power."
+        }
+      }
+    },
+    "stop_battery_charge_discharge": {
+      "name": "Stop battery charge or discharge",
+      "description": "Stop forced battery charging or discharging.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "Huawei SUN2000 inverter device."
+        }
+      }
+    }
   }
 }
