@@ -76,17 +76,20 @@ def _get_coordinator(hass: HomeAssistant, device_id: str) -> HuaweiSunCoordinato
     device_registry = dr.async_get(hass)
     device_entry = device_registry.async_get(device_id)
     if device_entry is None:
-        raise HomeAssistantError(f"Device {device_id} not found")
+        msg = f"Device {device_id} not found"
+        raise HomeAssistantError(msg)
 
     for entry_id in device_entry.config_entries:
         entry = hass.config_entries.async_get_entry(entry_id)
         if entry is None or entry.domain != DOMAIN:
             continue
         if entry.state is not ConfigEntryState.LOADED or entry.runtime_data is None:
-            raise HomeAssistantError(f"Device {device_id} is not loaded")
+            msg = f"Device {device_id} is not loaded"
+            raise HomeAssistantError(msg)
         return entry.runtime_data.coordinator
 
-    raise HomeAssistantError(f"Device {device_id} is not a Huawei SUN2000 device")
+    msg = f"Device {device_id} is not a Huawei SUN2000 device"
+    raise HomeAssistantError(msg)
 
 
 async def _async_handle_charge_battery_to_soc(call: ServiceCall) -> None:
@@ -94,11 +97,13 @@ async def _async_handle_charge_battery_to_soc(call: ServiceCall) -> None:
     coordinator = _get_coordinator(call.hass, call.data[ATTR_DEVICE_ID])
     device = coordinator.device
     if device.battery_settings is None:
-        raise HomeAssistantError("Battery settings are not available on this device")
+        msg = "Battery settings are not available on this device"
+        raise HomeAssistantError(msg)
 
     power = call.data.get(ATTR_POWER)
     if power is not None and device.battery_forced is None:
-        raise HomeAssistantError("Forced charge power is not available on this device")
+        msg = "Forced charge power is not available on this device"
+        raise HomeAssistantError(msg)
 
     try:
         await device.battery_settings.write(
@@ -120,11 +125,13 @@ async def _async_handle_charge_battery_for_time(call: ServiceCall) -> None:
     coordinator = _get_coordinator(call.hass, call.data[ATTR_DEVICE_ID])
     device = coordinator.device
     if device.battery_settings is None:
-        raise HomeAssistantError("Battery settings are not available on this device")
+        msg = "Battery settings are not available on this device"
+        raise HomeAssistantError(msg)
 
     power = call.data.get(ATTR_POWER)
     if power is not None and device.battery_forced is None:
-        raise HomeAssistantError("Forced charge power is not available on this device")
+        msg = "Forced charge power is not available on this device"
+        raise HomeAssistantError(msg)
 
     try:
         await device.battery_settings.write("forced_period", call.data[ATTR_DURATION])
@@ -144,7 +151,8 @@ async def _async_handle_stop_battery_charge_discharge(call: ServiceCall) -> None
     coordinator = _get_coordinator(call.hass, call.data[ATTR_DEVICE_ID])
     device = coordinator.device
     if device.battery_settings is None:
-        raise HomeAssistantError("Battery settings are not available on this device")
+        msg = "Battery settings are not available on this device"
+        raise HomeAssistantError(msg)
 
     try:
         await device.battery_settings.write("forcible_charge_discharge", 0)
