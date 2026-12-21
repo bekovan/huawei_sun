@@ -145,6 +145,18 @@ means export.
 - The vendored `vendor/huawei_modbus` package imports no Home Assistant module;
   it only needs a `modbus_connection` unit, so it can be tested on its own.
 
+## Actions
+
+The integration provides device actions for common forced battery control. Select the Huawei SUN2000 inverter device as the target.
+
+| Action | Fields | Effect |
+|---|---|---|
+| `huawei_sun.charge_battery_to_soc` | `device_id` (required), `target_soc` % (0–100, required), `power` W (0–20000, optional) | Sets the forced target SOC, optionally sets forced charge power, sets the forced end condition to state of charge when available, then starts forced charging. |
+| `huawei_sun.charge_battery_for_time` | `device_id` (required), `duration` min (0–1440, required), `power` W (0–20000, optional) | Sets the forced charge duration, optionally sets forced charge power, sets the forced end condition to time when available, then starts forced charging. |
+| `huawei_sun.stop_battery_charge_discharge` | `device_id` (required) | Stops forced battery charging or discharging. |
+
+`power` uses the optional forced-charge register block (`47246`–`47249`). If that block is unavailable, `power` cannot be set; the SOC/time actions can still write the target/duration and start forced charging. These actions do not change the battery working mode.
+
 ## Diagnostics
 
 **Settings → Devices & Services → Huawei SUN2000 → Download diagnostics**
