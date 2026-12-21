@@ -30,7 +30,7 @@ Requires Home Assistant 2026.6.0 or newer.
 
 ### HACS
 
-1. Add `https://github.com/bekovan/ha-huawei-sun` as a custom repository
+1. Add `https://github.com/bekovan/huawei_sun` as a custom repository
    (category: Integration).
 2. Install **Huawei SUN2000**.
 3. Restart Home Assistant.
