@@ -13,12 +13,7 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import config_validation as cv, device_registry as dr
 
 from .config_flow import connection_params
-from .const import (
-    CONF_SCAN_INTERVAL,
-    CONF_UNIT_ID,
-    DEFAULT_SCAN_INTERVAL,
-    DOMAIN,
-)
+from .const import CONF_SCAN_INTERVAL, CONF_UNIT_ID, DEFAULT_SCAN_INTERVAL, DOMAIN
 from .coordinator import HuaweiSunCoordinator
 from .data import HuaweiSunData
 from .vendor.huawei_modbus import HuaweiSun2000
