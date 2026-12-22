@@ -1,6 +1,8 @@
 # Huawei SUN2000
 
-[HACS](https://hacs.xyz/) · [Releases](https://github.com/bekovan/huawei_sun/releases) · [License](LICENSE)
+[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
+[![GitHub Release](https://img.shields.io/github/v/release/bekovan/huawei_sun?sort=semver)](https://github.com/bekovan/huawei_sun/releases)
+[![License: MIT](https://img.shields.io/github/license/bekovan/huawei_sun.svg)](LICENSE)
 
 A Home Assistant integration for Huawei SUN2000 L1 residential inverters and
 the LUNA2000 battery that hangs off them.
@@ -177,4 +179,4 @@ library.
 
 ## License
 
-[MIT](LICENSE)
+MIT — see [LICENSE](LICENSE).
