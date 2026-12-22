@@ -43,9 +43,7 @@ SERVICE_CHARGE_BATTERY_TO_SOC_SCHEMA = vol.Schema(
         vol.Required(ATTR_TARGET_SOC): vol.All(
             vol.Coerce(float), vol.Range(min=0, max=100)
         ),
-        vol.Optional(ATTR_POWER): vol.All(
-            vol.Coerce(int), vol.Range(min=0, max=20000)
-        ),
+        vol.Optional(ATTR_POWER): vol.All(vol.Coerce(int), vol.Range(min=0, max=20000)),
     }
 )
 
@@ -55,9 +53,7 @@ SERVICE_CHARGE_BATTERY_FOR_TIME_SCHEMA = vol.Schema(
         vol.Required(ATTR_DURATION): vol.All(
             vol.Coerce(int), vol.Range(min=0, max=1440)
         ),
-        vol.Optional(ATTR_POWER): vol.All(
-            vol.Coerce(int), vol.Range(min=0, max=20000)
-        ),
+        vol.Optional(ATTR_POWER): vol.All(vol.Coerce(int), vol.Range(min=0, max=20000)),
     }
 )
 
